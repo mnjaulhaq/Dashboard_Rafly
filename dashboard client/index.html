@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NantiKita | Dashboard Undangan Digital</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body class="is-login">
+    <!-- SECTION 1: LOGIN -->
+    <section class="lg" id="login" aria-label="Halaman masuk">
+      <div class="lg-card">
+        <div class="lg-brand">NANTIKITA.</div>
+        <h1>Masuk ke akun Anda</h1>
+        <p class="lg-sub">Kelola tamu dan RSVP undangan pernikahan Anda.</p>
+
+        <form data-form="login" novalidate>
+          <div class="fld">
+            <label class="lbl" for="lg-email">Email</label>
+            <input
+              class="in"
+              id="lg-email"
+              type="email"
+              autocomplete="username"
+              placeholder="nama@email.com"
+            />
+          </div>
+          <div class="fld">
+            <label class="lbl" for="lg-pass">Kata sandi</label>
+            <div class="pw">
+              <input
+                class="in"
+                id="lg-pass"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Masukkan kata sandi"
+              />
+              <button
+                type="button"
+                class="pw-eye"
+                id="lg-eye"
+                data-act="lg-eye"
+                aria-label="Tampilkan kata sandi"
+              ></button>
+            </div>
+          </div>
+          <div class="lg-row">
+            <label class="lg-chk"
+              ><input type="checkbox" id="lg-remember" /> Ingat saya</label
+            >
+            <button type="button" class="lg-link" data-act="lg-forgot">
+              Lupa kata sandi?
+            </button>
+          </div>
+          <p class="lg-err" id="lg-err" role="alert" hidden></p>
+          <button class="btn pri lg-submit" id="lg-submit" type="submit">
+            Masuk
+          </button>
+        </form>
+
+        <p class="lg-foot">
+          Belum punya akun?
+          <button type="button" class="lg-link" data-act="lg-signup">
+            Daftar
+          </button>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DASHBOARD -->
+    <div id="dash" hidden>
+      <div class="scrim" id="scrim" hidden data-act="nav-close"></div>
+      <div class="app">
+        <aside class="side" id="side" aria-label="Menu dashboard"></aside>
+        <div class="content">
+          <header class="top">
+            <button
+              class="btn ghost ib menu"
+              data-act="nav-open"
+              aria-label="Buka menu"
+              id="btn-menu"
+            ></button>
+            <div class="tt">
+              <h1 id="ttl"></h1>
+              <p id="sub"></p>
+            </div>
+            <div id="top-act"></div>
+          </header>
+          <main id="main" tabindex="-1"></main>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

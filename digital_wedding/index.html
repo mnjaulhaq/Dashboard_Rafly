@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-bind="title">Undangan Andy & Hanna</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Roboto:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<div class="wrap">
+  <noscript><style>.sampul{display:none!important}body.locked{overflow:auto!important}</style></noscript>
+  <section class="sampul" id="sampul" aria-label="Sampul undangan">
+    <svg class="gate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34070f"/><stop offset="1" stop-color="#430c18"/></linearGradient></defs><polygon points="50,14.5 98,52 98,100 2,100 2,52" fill="url(#gg)" stroke="url(#gg)" stroke-width="18" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    <img class="ini" src="assets/images/inisial.webp" alt="Inisial">
+    <span class="wi">Wedding Invitation</span>
+    <div class="nm2" data-bind="couple">Andy &amp; Hanna</div>
+    <p class="to">Kepada Yth:</p>
+    <p class="to2" id="guestname">Bapak/Ibu/Saudara/i</p>
+    <button class="btn open" type="button" id="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Open Invitation</button>
+    <img class="bq a" src="assets/images/bunga.webp" alt=""><img class="bq b" src="assets/images/bunga.webp" alt=""><img class="bq c" src="assets/images/bunga.webp" alt=""><img class="bq d" src="assets/images/bunga.webp" alt="">
+  </section>
+
+  <section class="cover" id="cover">
+    <div class="inner">
+      <img class="ini" src="assets/images/inisial.webp" alt="Inisial A dan H">
+      <span class="label">The Wedding Of</span>
+      <div class="nm" data-bind="pn">Andy</div>
+      <span class="label">And</span>
+      <div class="nm" data-bind="pw">Hanna</div>
+      <div class="date" data-bind="tgl">20 . 06 . 2026</div>
+      <div class="scroll" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="foto">
+    <img class="bt l" src="assets/images/batik.webp" alt="">
+    <img class="bt r" src="assets/images/batik.webp" alt="">
+    <div class="flowrow"><img src="assets/images/bunga.webp" alt=""><img class="m" src="assets/images/bunga.webp" alt=""></div>
+    <img class="photo" src="assets/images/hero.webp" alt="Andy dan Hanna" style="object-position:50% 45%">
+  </section>
+
+  <section id="ayat">
+    <h2>We Found Love</h2>
+    <p class="verse">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+    <p class="verse">(QS. Ar-Rum: 21)</p>
+  </section>
+
+  <section id="mempelai" class="">
+    <div class="frame">
+    <p>Sampurasun · Assalamualaikum Wr. Wb.</p>
+    <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami.</p>
+    <img class="prof" src="assets/images/hanna.webp" alt="Hanna" loading="lazy">
+    <div class="script" data-bind="pw">Hanna</div>
+    <h3 data-bind="wanita">Hanna Putri Maharani</h3>
+    <p class="sub">Putri pertama dari<br>Bapak Hendra Gunawan &amp; Ibu Siti Rahayu</p>
+    <div class="ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></div>
+    <img class="ampi" src="assets/images/dan.webp" alt="&amp;">
+    <img class="prof" src="assets/images/andy.webp" alt="Andy" loading="lazy">
+    <div class="script" data-bind="pn">Andy</div>
+    <h3 data-bind="pria">Andy Pratama Wijaya</h3>
+    <p class="sub">Putra pertama dari<br>Bapak Agus Wijaya &amp; Ibu Dewi Lestari</p>
+    <div class="ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></div>
+    </div>
+  </section>
+
+  <section id="savethedate">
+    <div class="script" style="margin-bottom:-18px">Save</div>
+    <h2>The Date</h2>
+    <div class="cd">
+      <div><b id="cd-d">0</b><small>Hari</small></div>
+      <div><b id="cd-h">0</b><small>Jam</small></div>
+      <div><b id="cd-m">0</b><small>Menit</small></div>
+      <div><b id="cd-s">0</b><small>Detik</small></div>
+    </div>
+    <img class="stdph" src="assets/images/savedate.webp" alt="Andy dan Hanna" loading="lazy">
+    <p class="note" data-bind="cdnote">Hitung mundur menuju 20 Juni 2026, 08.00 WIB.</p>
+    <button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 2M4 5l3-2M20 5l-3-2"/></svg>Add to Calendar</button>
+  </section>
+
+  <section id="acara" class="bgtree">
+    <div class="frame">
+    <h2>The Wedding</h2>
+    <img class="divi" src="assets/images/dive.webp" alt="">
+    <p>Acara Insya Allah akan dilaksanakan pada:</p>
+    <div class="event">
+      <h3>Akad Nikah</h3>
+      <div class="script" data-bind="hari">Sabtu</div>
+      <div class="big" data-bind="tgl">20 . 06 . 2026</div>
+      <p class="sm time" data-bind="akadtxt">Pukul 08.00 WIB – Selesai</p>
+      <svg class="pin" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0C4.5 0 0 4.4 0 9.8 0 16.5 10 22 10 22s10-5.5 10-12.2C20 4.4 15.5 0 10 0zm0 13.5a3.7 3.7 0 110-7.4 3.7 3.7 0 010 7.4z" fill="currentColor"/><rect x="2" y="24" width="16" height="2" fill="currentColor"/></svg>
+      <p class="sm">Bertempat di:</p>
+      <p>Gedung Serbaguna Mutiara</p>
+      <p>Jl. Merdeka No. 123, Kota Bandung, Jawa Barat</p>
+      <button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Google Maps</button>
+    </div>
+    <div class="event">
+      <h3>Resepsi</h3>
+      <div class="script" data-bind="hari">Sabtu</div>
+      <div class="big" data-bind="tgl">20 . 06 . 2026</div>
+      <p class="sm time" data-bind="resepsitxt">Pukul 11.00 – 14.00 WIB</p>
+      <svg class="pin" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0C4.5 0 0 4.4 0 9.8 0 16.5 10 22 10 22s10-5.5 10-12.2C20 4.4 15.5 0 10 0zm0 13.5a3.7 3.7 0 110-7.4 3.7 3.7 0 010 7.4z" fill="currentColor"/><rect x="2" y="24" width="16" height="2" fill="currentColor"/></svg>
+      <p class="sm">Bertempat di:</p>
+      <p>Graha Asri Ballroom</p>
+      <p>Jl. Asia Afrika No. 45, Kota Bandung, Jawa Barat</p>
+      <button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Google Maps</button>
+      
+    </div>
+    </div>
+    <img class="fl l" src="assets/images/bunga.webp" alt=""><img class="fl r" src="assets/images/bunga.webp" alt="">
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="grid"><img src="assets/images/gal-1.webp" alt="Andy dan Hanna duduk bersama" style="object-position:50% 78%" loading="lazy"><img src="assets/images/gal-2.webp" alt="Galeri foto 2" loading="lazy"><img src="assets/images/gal-3.webp" alt="Galeri foto 3" loading="lazy"><img src="assets/images/gal-4.webp" alt="Galeri foto 4" loading="lazy"><img src="assets/images/gal-5.webp" alt="Galeri foto 5" loading="lazy"><img src="assets/images/gal-6.webp" alt="Galeri foto 6" loading="lazy"><img src="assets/images/gal-7.webp" alt="Galeri foto 7" loading="lazy"></div>
+    <p class="cap">Dua hati, satu tujuan, selamanya bersama.</p>
+  </section>
+
+  <section id="lovestory">
+    <h2>Love Story</h2>
+    <div class="story">
+      <article><img src="assets/images/story-1.webp" alt="Love story 1" loading="lazy"><h3>Awal Bertemu</h3><p class="note">2019</p><p>Kami pertama kali bertemu di sebuah acara kampus. Dari obrolan singkat itu, perlahan tumbuh rasa nyaman.</p></article>
+      <article><img src="assets/images/story-2.webp" alt="Love story 2" loading="lazy"><h3>Bertunangan</h3><p class="note">2025</p><p>Dengan restu keluarga, Andy melamar Hanna dalam acara sederhana yang penuh haru dan kebahagiaan.</p></article>
+      <article><img src="assets/images/story-3.webp" alt="Love story 3" loading="lazy"><h3>Menikah</h3><p class="note">2026</p><p>Kini kami siap memulai perjalanan baru sebagai pasangan suami istri dan berbagi kebahagiaan bersama Anda.</p></article>
+    </div>
+    <button class="btn ghost" type="button">Livestream</button>
+  </section>
+
+  <section id="gift" class="bgtree">
+    <div class="frame">
+    <div class="gicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg></div><h2 class="gh">Wedding Gift</h2><p class="gtxt">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.</p><button class="gbtn" type="button" id="giftbtn" aria-expanded="false" aria-controls="giftacc"><span>Klik di sini</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button><div class="gwrap" id="giftacc"><div class="ginner">
+    <div class="acc"><span class="logo"><img src="assets/images/bca.webp" alt="BCA"></span><small>a.n. Andy &amp; Hanna</small><b>0000 0000 00</b><button class="btn ghost copy" type="button" data-v="0000000000">Salin Nomor Rekening</button></div>
+    <div class="acc"><span class="logo"><img src="assets/images/bca.webp" alt="BCA"></span><small>a.n. Andy</small><b>0000 0000 01</b><button class="btn ghost copy" type="button" data-v="0000000001">Salin Nomor Rekening</button></div>
+    <div class="acc"><span class="logo"><img src="assets/images/bca.webp" alt="BCA"></span><small>a.n. Hanna</small><b>0000 0000 02</b><button class="btn ghost copy" type="button" data-v="0000000002">Salin Nomor Rekening</button></div>
+    <p class="note" id="copied" aria-live="polite"></p>
+    </div></div>
+    </div>
+  </section>
+
+    <section id="rsvp" class="bgtree">
+    <div class="frame">
+    <h2>Best Wishes</h2>
+    <form id="wishform">
+      <div><label for="nm">Nama</label><input id="nm" autocomplete="name" required placeholder="Nama Anda"></div>
+      <div><label for="ms">Ucapan</label><textarea id="ms" required placeholder="Tulis ucapan dan doa"></textarea></div>
+      <div class="row2">
+        <div><label for="att">Kehadiran</label>
+          <select id="att"><option value="hadir">Hadir</option><option value="tidak">Tidak Hadir</option></select></div>
+        <div><label for="pax">Jumlah orang</label>
+          <select id="pax"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <button class="btn" type="submit">Kirim</button>
+    </form>
+    <p class="note" id="rsvpnote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="penutup">
+    <p>Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Terima kasih.</p>
+    <div class="script" data-bind="couple">Andy &amp; Hanna</div>
+    <div class="flowrow" style="margin-bottom:-30px"><img src="assets/images/bunga.webp" alt=""><img class="m" src="assets/images/bunga.webp" alt=""></div>
+  </section>
+</div>
+
+<button class="music off" id="music" type="button" aria-label="Putar atau jeda musik" aria-pressed="false">&#9834;</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
