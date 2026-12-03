@@ -1,4 +1,5 @@
-// Koneksi MySQL berbentuk "pool": koneksi dipakai ulang, tidak buka-tutup tiap request.
+
+// Koneksi MySQL berbentuk pool.
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 
@@ -8,13 +9,23 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'nantikita',
+
+  // SSL/TLS untuk TiDB Cloud
+  ssl: process.env.DB_HOST
+    ? {
+        minVersion: 'TLSv1.2'
+      }
+    : undefined,
+
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4',
-  dateStrings: true, // DATE/TIME/DATETIME dikirim sebagai teks, bukan objek Date (hindari geser zona waktu)
+  dateStrings: true,
 });
 
-// Semua koneksi memakai WIB agar NOW() cocok dengan jam di Indonesia.
-pool.on('connection', (conn) => conn.query("SET time_zone = '+07:00'"));
+// Semua koneksi memakai WIB.
+pool.on('connection', (conn) => {
+  conn.query("SET time_zone = '+07:00'");
+});
 
 module.exports = pool;
