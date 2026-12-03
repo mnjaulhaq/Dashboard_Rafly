@@ -3,10 +3,11 @@ const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const { requireAuth, signIn, signOut } = require('../middleware/auth');
+const { clientKey } = require('../middleware/security');
 
 // Batasi percobaan login (anti tebak-tebak password): 10x per 15 menit per IP.
 const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
+  windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false, keyGenerator: clientKey, validate: false,
   message: { error: 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.' },
 });
 

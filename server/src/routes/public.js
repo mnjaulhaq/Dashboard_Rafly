@@ -3,9 +3,10 @@ const router = require('express').Router();
 const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const { hhmm } = require('../format');
+const { clientKey } = require('../middleware/security');
 
 const rsvpLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false,
+  windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: clientKey, validate: false,
   message: { error: 'Terlalu banyak kiriman. Coba lagi beberapa menit lagi.' },
 });
 
@@ -46,7 +47,7 @@ router.post('/:slug/open', rsvpLimiter, async (req, res, next) => {
 
 // Form "Best Wishes": simpan kehadiran + ucapan.
 router.post('/:slug/rsvp', rsvpLimiter, async (req, res, next) => {
-  const conn = await db.getConnection();
+  let conn;
   try {
     const inv = await findInvitation(req.params.slug);
     if (!inv) return res.status(404).json({ error: 'Undangan tidak ditemukan.' });
@@ -62,6 +63,7 @@ router.post('/:slug/rsvp', rsvpLimiter, async (req, res, next) => {
     const sesi = status === 'hadir' ? 'Resepsi' : '';
 
     // Transaksi: tamu + ucapan tersimpan bersama, atau tidak sama sekali.
+    conn = await db.getConnection();
     await conn.beginTransaction();
     // Tamu dikenali dari NAMA DI LINK (to), bukan dari nama yang diketik di form.
     // Jadi kalau tamu mengganti isi kolom nama, datanya tetap masuk ke baris tamu yang sama.
@@ -95,10 +97,10 @@ router.post('/:slug/rsvp', rsvpLimiter, async (req, res, next) => {
     await conn.commit();
     res.status(201).json({ ok: true });
   } catch (e) {
-    await conn.rollback().catch(() => {});
+    if (conn) await conn.rollback().catch(() => {});
     next(e);
   } finally {
-    conn.release();
+    if (conn) conn.release();
   }
 });
 

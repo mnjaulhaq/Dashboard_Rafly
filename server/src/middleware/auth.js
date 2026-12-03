@@ -14,7 +14,7 @@ function secret() {
 function cookieOpts(remember) {
   return {
     httpOnly: true, // tidak bisa dibaca JavaScript di browser
-    sameSite: 'lax', // cookie tidak ikut terkirim dari situs lain
+    sameSite: process.env.COOKIE_SAMESITE || 'lax', // 'lax' (default, dipakai bila lewat proxy Netlify) atau 'none' (frontend memanggil Railway langsung)
     secure: process.env.NODE_ENV === 'production', // HTTPS saja saat production
     maxAge: (remember ? 30 * 24 : 12) * 3600 * 1000,
     path: '/',
@@ -27,7 +27,7 @@ function signIn(res, userId, remember) {
 }
 
 function signOut(res) {
-  res.clearCookie(COOKIE, { path: '/' });
+  res.clearCookie(COOKIE, { ...cookieOpts(false), maxAge: undefined });
 }
 
 // Middleware: wajib login. Hasilnya: req.user dan req.inv (undangan milik user).
@@ -52,4 +52,4 @@ async function requireAuth(req, res, next) {
   }
 }
 
-module.exports = { requireAuth, signIn, signOut };
+module.exports = { requireAuth, signIn, signOut, secret };

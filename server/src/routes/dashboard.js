@@ -60,13 +60,22 @@ router.put('/guests/:id', async (req, res, next) => {
   }
 });
 
-// Ucapan tamu ikut terhapus otomatis (ON DELETE CASCADE di schema.sql)
+// Ucapan tamu dihapus eksplisit (tidak bergantung pada ON DELETE CASCADE, jaga-jaga di TiDB).
 router.delete('/guests/:id', async (req, res, next) => {
+  let conn;
   try {
-    const [r] = await db.query('DELETE FROM guests WHERE id = ? AND invitation_id = ?', [req.params.id, req.invId]);
-    if (!r.affectedRows) return res.status(404).json({ error: 'Tamu tidak ditemukan.' });
+    conn = await db.getConnection();
+    await conn.beginTransaction();
+    const [own] = await conn.query('SELECT id FROM guests WHERE id = ? AND invitation_id = ? FOR UPDATE', [req.params.id, req.invId]);
+    if (!own.length) { await conn.rollback(); return res.status(404).json({ error: 'Tamu tidak ditemukan.' }); }
+    await conn.query('DELETE FROM wishes WHERE guest_id = ?', [req.params.id]);
+    await conn.query('DELETE FROM guests WHERE id = ? AND invitation_id = ?', [req.params.id, req.invId]);
+    await conn.commit();
     res.json({ ok: true });
-  } catch (e) { next(e); }
+  } catch (e) {
+    if (conn) await conn.rollback().catch(() => {});
+    next(e);
+  } finally { if (conn) conn.release(); }
 });
 
 module.exports = router;

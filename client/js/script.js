@@ -36,9 +36,13 @@
   }
   /* link tanpa ?to= : tamu mengetik nama sendiri, jadi kolom nama ditampilkan */
   if(!TO)document.getElementById('nmwrap').hidden=false;
+  /* slug tidak terdaftar: jangan tampilkan undangan contoh */
+  function tidakAda(){
+    document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui,sans-serif;color:#555"><div><h1 style="font-size:1.4rem;margin:0 0 8px">Undangan tidak ditemukan</h1><p style="margin:0">Periksa kembali link yang dikirim mempelai.</p></div></div>';
+  }
   if(SLUG){
     fetch(API+(TO?'?to='+encodeURIComponent(TO):''))
-      .then(function(r){return r.ok?r.json():null})
+      .then(function(r){if(r.status===404){tidakAda();return null}return r.ok?r.json():null})
       .then(function(d){if(d)fill(d)})
       .catch(function(){});
   }
