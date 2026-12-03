@@ -62,12 +62,12 @@
         </svg>
         <div class="petals" aria-hidden="true"></div>
         <div class="mono" role="img" aria-label="Inisial R dan K">
-          <span>R</span><span>K</span>
+          <span data-bind="ini-pn">R</span><span data-bind="ini-pw">K</span>
         </div>
         <span class="wi">Wedding Invitation</span>
-        <div class="nm2">Rafly &amp; Khofi</div>
+        <div class="nm2" data-bind="couple">Rafly &amp; Khofi</div>
         <p class="to">Kepada Yth:</p>
-        <p class="to2">Bapak/Ibu/Saudara/i</p>
+        <p class="to2" id="guestname">Bapak/Ibu/Saudara/i</p>
         <button class="btn open" type="button" id="open">
           <svg
             viewBox="0 0 24 24"
@@ -94,13 +94,13 @@
       <section class="cover" id="cover">
         <div class="inner">
           <div class="mono" role="img" aria-label="Inisial R dan K">
-            <span>R</span><span>K</span>
+            <span data-bind="ini-pn">R</span><span data-bind="ini-pw">K</span>
           </div>
           <span class="label">The Wedding Of</span>
-          <div class="nm">Rafly</div>
+          <div class="nm" data-bind="pn">Rafly</div>
           <span class="label">And</span>
-          <div class="nm">Khofi</div>
-          <div class="date">26 . 12 . 2026</div>
+          <div class="nm" data-bind="pw">Khofi</div>
+          <div class="date" data-bind="tgl">26 . 12 . 2026</div>
           <button
             class="scroll"
             type="button"
@@ -156,8 +156,8 @@
             alt="Khofi"
             loading="lazy"
           />
-          <div class="script rv up" style="--d: 0.1s">Khofi</div>
-          <h3 class="rv up" style="--d: 0.18s">Khofi Indaka, S.Kep.Ners</h3>
+          <div class="script rv up" style="--d: 0.1s" data-bind="pw">Khofi</div>
+          <h3 class="rv up" style="--d: 0.18s" data-bind="wanita">Khofi Indaka, S.Kep.Ners</h3>
           <p class="sub rv up" style="--d: 0.26s">
             <span class="rel">Putri ketiga dari</span
             ><span class="par">Bpk Duki, S.Pd</span
@@ -192,8 +192,8 @@
             alt="Rafly"
             loading="lazy"
           />
-          <div class="script rv up" style="--d: 0.1s">Rafly</div>
-          <h3 class="rv up" style="--d: 0.18s">
+          <div class="script rv up" style="--d: 0.1s" data-bind="pn">Rafly</div>
+          <h3 class="rv up" style="--d: 0.18s" data-bind="pria">
             Mochammad Rafly Rachman Alriadhy, S.Kep.Ners
           </h3>
           <p class="sub rv up" style="--d: 0.26s">
@@ -260,8 +260,8 @@
           </p>
           <div class="event rv up" style="--d: 0.28s">
             <h3>Hari Pernikahan</h3>
-            <div class="script">Sabtu</div>
-            <div class="big">26 . 12 . 2026</div>
+            <div class="script" data-bind="hari">Sabtu</div>
+            <div class="big" data-bind="tgl">26 . 12 . 2026</div>
             <svg class="pin" viewBox="0 0 20 26" aria-hidden="true">
               <path
                 d="M10 0C4.5 0 0 4.4 0 9.8 0 16.5 10 22 10 22s10-5.5 10-12.2C20 4.4 15.5 0 10 0zm0 13.5a3.7 3.7 0 110-7.4 3.7 3.7 0 010 7.4z"
@@ -540,6 +540,15 @@
         <div class="frame">
           <h2 class="rv up">Best Wishes</h2>
           <form class="rv up" style="--d: 0.15s" id="wishform">
+            <div id="nmwrap" hidden>
+              <label for="nm">Nama</label
+              ><input
+                id="nm"
+                autocomplete="name"
+                maxlength="150"
+                placeholder="Nama Anda"
+              />
+            </div>
             <div>
               <label for="ms">Ucapan</label
               ><textarea
@@ -552,8 +561,8 @@
               <div>
                 <label for="att">Kehadiran</label>
                 <select id="att">
-                  <option>Hadir</option>
-                  <option>Tidak Hadir</option>
+                  <option value="hadir">Hadir</option>
+                  <option value="tidak">Tidak Hadir</option>
                 </select>
               </div>
               <div>
@@ -592,7 +601,7 @@
         <p class="rv up" style="--d: 0.2s">
           Atas doa dan restunya, kami ucapkan terima kasih.
         </p>
-        <div class="script rv zoom" style="--d: 0.3s">Rafly &amp; Khofi</div>
+        <div class="script rv zoom" style="--d: 0.3s" data-bind="couple">Rafly &amp; Khofi</div>
         <img
           class="divi rv zoom"
           style="--d: 0.4s"
