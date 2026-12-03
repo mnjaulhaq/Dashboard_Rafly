@@ -880,7 +880,6 @@ section.cover {
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
@@ -903,7 +902,6 @@ section.cover {
 .track img {
   flex: 0 0 82%;
   min-width: 0;
-  scroll-snap-align: center;
   aspect-ratio: 4/5;
   object-fit: cover;
   object-position: 50% 40%;
@@ -1663,3 +1661,6 @@ section {
     display: none;
   }
 }
+
+/* galeri mengalir: besar-kecil foto mengikuti posisi geser (diatur script.js) */
+.track img { transition: none; }

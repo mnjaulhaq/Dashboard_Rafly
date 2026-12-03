@@ -26,12 +26,23 @@
       document.documentElement.className += " js";
     </script>
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      #pintu{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:1000;background:#651a30;cursor:pointer;overflow:hidden;display:flex;align-items:center}
+      #pintu.silau{background:#fff;transition:background .5s}
+      #pintu video{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block}
+      #pintu.putih{background:#fff;opacity:0;transition:opacity 1.3s;pointer-events:none}
+      #pintu.putih video{visibility:hidden}
+      #pintu .tamu{position:absolute;left:50%;translate:-50% 0;width:min(78%,320px);box-sizing:border-box;bottom:max(7%,28px);padding:14px 18px 16px;text-align:center;color:#f7e9d0;background:rgba(74,14,32,.88);border:1px solid #e3c27a;border-radius:18px;box-shadow:0 0 0 4px rgba(74,14,32,.55),0 10px 30px #0009;transition:opacity .8s,transform .8s;pointer-events:none}
+      .tamu small{display:block;font-size:13px;letter-spacing:.08em;margin-bottom:6px}
+      .tamu b{font-size:22px;color:#f1d58e;overflow-wrap:anywhere}
+      #pintu.main .tamu{opacity:0;transform:translateY(24px)}
+    </style>
   </head>
   <body class="locked">
     <div class="wrap">
       <noscript
         ><style>
-          .sampul {
+          #pintu {
             display: none !important;
           }
           body.locked {
@@ -39,58 +50,10 @@
           }
         </style></noscript
       >
-      <section class="sampul" id="sampul" aria-label="Sampul undangan">
-        <svg
-          class="gate"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#34070f" />
-              <stop offset="1" stop-color="#430c18" />
-            </linearGradient>
-          </defs>
-          <polygon
-            points="50,14.5 98,52 98,100 2,100 2,52"
-            fill="url(#gg)"
-            stroke="url(#gg)"
-            stroke-width="18"
-            stroke-linejoin="round"
-            vector-effect="non-scaling-stroke"
-          />
-        </svg>
-        <div class="petals" aria-hidden="true"></div>
-        <div class="mono" role="img" aria-label="Inisial R dan K">
-          <span data-bind="ini-pn">R</span><span data-bind="ini-pw">K</span>
-        </div>
-        <span class="wi">Wedding Invitation</span>
-        <div class="nm2" data-bind="couple">Rafly &amp; Khofi</div>
-        <p class="to">Kepada Yth:</p>
-        <p class="to2" id="guestname">Bapak/Ibu/Saudara/i</p>
-        <button class="btn open" type="button" id="open">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linejoin="round"
-          >
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="M3 7l9 6 9-6" /></svg
-          >Open Invitation
-        </button>
-        <img class="bq a" src="assets/images/bunga.webp" alt="" /><img
-          class="bq b"
-          src="assets/images/bunga.webp"
-          alt=""
-        /><img class="bq c" src="assets/images/bunga.webp" alt="" /><img
-          class="bq d"
-          src="assets/images/bunga.webp"
-          alt=""
-        />
-      </section>
+      <div id="pintu" role="button" tabindex="0" aria-label="Sentuh pintu untuk membuka undangan">
+        <video src="assets/images/buka_pintu.mp4" poster="assets/images/cover.jpg" playsinline muted preload="auto"></video>
+        <div class="tamu"><small>Kepada Yth:</small><b id="guestname">Bapak/Ibu/Saudara/i</b></div>
+      </div>
 
       <section class="cover" id="cover">
         <div class="inner">
@@ -441,9 +404,6 @@
             Karena ternyata, pertemuan sederhana yang Allah takdirkan bisa
             menjadi awal dari cinta untuk selamanya.
           </p>
-          <p class="cap rv zoom">
-            One story, two hearts, one destiny. Bismillah, selamanya. ❤️
-          </p>
         </div>
         <img class="fl l" src="assets/images/bunga.webp" alt="" /><img
           class="fl r"
@@ -619,6 +579,7 @@
       </section>
     </div>
 
+    <audio id="lagu" src="assets/music/lagu.mp3" loop preload="auto"></audio>
     <button
       class="music off"
       id="music"
