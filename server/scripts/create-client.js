@@ -2,6 +2,7 @@
 // Contoh:
 //   npm run client:create -- --email raka@contoh.com --password "RahasiaKuat123" \
 //     --slug raka-naura --pria "Raka Pratama" --wanita "Naura Safitri" --tanggal 2027-02-20
+// Opsional: --pn Rafly --pw Khofi (nama panggilan; kalau kosong diambil dari kata pertama nama lengkap)
 // Opsional: --akad 09:00 --resepsi 11:00 --selesai 14:00 --lokasi "..." --alamat "..." --peta "https://..." --wa 0812... --kapasitas 250
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
@@ -28,7 +29,7 @@ if (a.password.length < 8) { console.error('Kata sandi minimal 8 karakter.'); pr
       `INSERT INTO invitations (user_id, slug, pn, pw, pria, wanita, tanggal, akad, resepsi, selesai,
                                 lokasi, alamat, peta, kapasitas, email, wa)
        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-      [u.insertId, a.slug, a.pria.split(' ')[0], a.wanita.split(' ')[0], a.pria, a.wanita, a.tanggal,
+      [u.insertId, a.slug, a.pn || a.pria.split(' ')[0], a.pw || a.wanita.split(' ')[0], a.pria, a.wanita, a.tanggal,
        a.akad || '09:00', a.resepsi || '11:00', a.selesai || '14:00',
        a.lokasi || '', a.alamat || '', a.peta || '', parseInt(a.kapasitas, 10) || 0, a.email.toLowerCase(), a.wa || '']);
     await conn.commit();

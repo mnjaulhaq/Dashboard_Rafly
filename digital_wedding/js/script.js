@@ -1,4 +1,40 @@
 (function(){
+  /* ===== Integrasi backend =====
+     Alamat /raka-naura?to=Budi  ->  SLUG="raka-naura", TO="Budi".
+     Teks di index.html tetap berfungsi sebagai tampilan awal/cadangan;
+     bila backend menjawab, teks itu diganti data dari database. */
+  var SLUG=location.pathname.split('/').filter(Boolean)[0]||'';
+  if(SLUG.indexOf('.')>-1)SLUG=''; /* "index.html" bukan slug undangan */
+  var TO=(new URLSearchParams(location.search).get('to')||'').trim();
+  var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  var API='/api/public/'+encodeURIComponent(SLUG);
+  function bind(k,v){document.querySelectorAll('[data-bind="'+k+'"]').forEach(function(el){el.textContent=v})}
+  function fill(d){
+    var p=d.tanggal.split('-'); /* [tahun,bulan,hari] */
+    var dt=new Date(d.tanggal+'T12:00:00+07:00');
+    var ia=d.pn.charAt(0).toUpperCase(),ib=d.pw.charAt(0).toUpperCase();
+    bind('couple',d.pn+' & '+d.pw);bind('pn',d.pn);bind('pw',d.pw);
+    bind('pria',d.pria);bind('wanita',d.wanita);
+    bind('ini-pn',ia);bind('ini-pw',ib);
+    bind('tgl',p[2]+' . '+p[1]+' . '+p[0]);
+    bind('hari',HARI[dt.getDay()]);
+    document.title='Undangan Pernikahan '+d.pn+' & '+d.pw;
+    document.querySelectorAll('.mono').forEach(function(el){el.setAttribute('aria-label','Inisial '+ia+' dan '+ib)});
+    target=new Date(d.tanggal+'T'+d.akad+':00+07:00').getTime(); /* hitung mundur ke jam akad */
+    tick();
+    if(d.guest){
+      document.getElementById('guestname').textContent=d.guest.nama;
+      document.getElementById('nm').value=d.guest.nama;
+    }
+  }
+  /* link tanpa ?to= : tamu mengetik nama sendiri, jadi kolom nama ditampilkan */
+  if(!TO)document.getElementById('nmwrap').hidden=false;
+  if(SLUG){
+    fetch(API+(TO?'?to='+encodeURIComponent(TO):''))
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(d){if(d)fill(d)})
+      .catch(function(){});
+  }
   /* ornamen (bunga/batik) meluncur masuk dari pinggir + konten .rv muncul saat terlihat di layar */
   var fx=[].slice.call(document.querySelectorAll('.fl,.bt,.bq,.flowrow img,.lsphoto,.rv'));
   var reveal=function(){
@@ -43,6 +79,7 @@
   })();
   var sp=document.getElementById('sampul');
   document.getElementById('open').addEventListener('click',function(){
+    if(SLUG&&TO){fetch(API+'/open',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nama:TO})}).catch(function(){})}
     document.body.classList.remove('locked');
     document.body.classList.add('opened');
     window.scrollTo(0,0);
@@ -108,9 +145,28 @@
   });
   document.getElementById('wishform').addEventListener('submit',function(e){
     e.preventDefault();
-    document.getElementById('ms').value='';
-    document.getElementById('att').selectedIndex=0;
-    document.getElementById('pax').selectedIndex=0;
-    document.getElementById('rsvpnote').textContent='Terima kasih. Ucapan dan konfirmasi Anda sudah kami terima.';
+    var note=document.getElementById('rsvpnote'),btn=e.target.querySelector('button[type=submit]');
+    if(!SLUG){note.textContent='Link undangan tidak valid. Buka undangan lewat link yang dikirim mempelai.';return}
+    var nm=document.getElementById('nm').value.trim()||TO;
+    btn.disabled=true;note.textContent='Mengirim…';
+    fetch(API+'/rsvp',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        to:TO,
+        nama:nm,
+        ucapan:document.getElementById('ms').value.trim(),
+        status:document.getElementById('att').value,
+        pax:document.getElementById('pax').value
+      })
+    }).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,d:d}})})
+    .then(function(x){
+      if(!x.ok)throw new Error(x.d.error||'Gagal mengirim. Coba lagi.');
+      document.getElementById('ms').value='';
+      document.getElementById('att').selectedIndex=0;
+      document.getElementById('pax').selectedIndex=0;
+      note.textContent='Terima kasih. Ucapan dan konfirmasi Anda sudah kami terima.';
+    })
+    .catch(function(err){note.textContent=err.message})
+    .then(function(){btn.disabled=false});
   });
 })();
