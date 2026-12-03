@@ -7,7 +7,8 @@ const { baseConfig } = require('../src/db');
 
 (async () => {
   const name = process.env.DB_NAME || 'nantikita';
-  if (!/^[A-Za-z0-9_]+$/.test(name)) throw new Error('DB_NAME hanya boleh huruf, angka, underscore.');
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) throw new Error('DB_NAME hanya boleh huruf, angka, underscore, dan tanda minus.');
+  console.log(`Menyambung ke ${baseConfig.host}:${baseConfig.port} sebagai ${baseConfig.user} (SSL: ${baseConfig.ssl ? 'ya' : 'TIDAK'})`);
   const conn = await mysql.createConnection({ ...baseConfig, database: undefined, multipleStatements: true });
   try {
     await conn.query(`CREATE DATABASE IF NOT EXISTS \`${name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);

@@ -1,8 +1,5 @@
-# GANTI "GANTI-DENGAN-DOMAIN-RAILWAY" dengan domain Railway Anda (tanpa https://), mis. nantikita-production.up.railway.app
-/api/*        dashboardrafly-production.up.railway.app   200
+/api/*        https://dashboardrafly-production.up.railway.app/api/:splat   200
 
-# Halaman dashboard
 /dashboard    /dashboard/             301
 
-# Link undangan: /raka-naura?to=Budi  -> index.html (data diambil dari API berdasarkan slug)
 /*            /index.html             200
