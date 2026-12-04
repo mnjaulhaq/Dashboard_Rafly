@@ -79,6 +79,13 @@
   font-display: swap;
   src: url(../assets/fonts/amiri-arabic-400-normal.woff2) format("woff2");
 }
+@font-face {
+  font-family: "TAN Nimbus";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(../assets/fonts/TAN-NIMBUS.woff2) format("woff2");
+}
 :root {
   --bg: #3a0a16;
   --s1: #4d0f1f;
@@ -1202,7 +1209,9 @@ textarea {
 
 /* ---------- 10. penutup ---------- */
 #penutup {
-  padding: 40px 26px 190px;
+  position: relative;
+  /* padding bawah ~ tinggi bunga (flowrow) supaya footer duduk DI ATAS bunga, tidak tertimpa */
+  padding: 40px 26px 42%;
   gap: 14px;
   overflow: hidden;
   background:
@@ -1764,4 +1773,69 @@ section {
   .wishdone .chk {
     animation: none !important;
   }
+}
+
+/* ---------- footer: Created by NantiKita ---------- */
+.nantikita-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  text-shadow: 0 1px 6px rgba(40, 5, 15, 0.95), 0 0 14px rgba(40, 5, 15, 0.8);
+}
+.ntk-logo {
+  width: 90px;
+  height: auto;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+.ntk-brand {
+  font-family: var(--f-ui);
+  font-size: 11px;
+  color: var(--ink);
+  opacity: 0.7;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.ntk-brand strong {
+  font-family: "TAN Nimbus", sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+.ntk-igl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.ntk-igl svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  opacity: 0.7;
+}
+.ntk-igl:hover {
+  opacity: 1;
+}
+.ntk-igl:active {
+  opacity: 0.6;
+}
+.ntk-igl:focus-visible {
+  outline: 3px solid var(--gold-lt);
+  outline-offset: 2px;
 }
