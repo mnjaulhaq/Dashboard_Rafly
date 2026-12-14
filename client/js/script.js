@@ -149,7 +149,6 @@
     vd = pt.querySelector("video"),
     mulai = false,
     selesai = false;
-  var JEDA_VIDEO = 1100; /* video mulai sekian ms setelah dipencet (1100 = pas elemen sudah hilang) */
   var buka = function () {
     if (selesai) return;
     selesai = true;
@@ -163,20 +162,33 @@
       pt.style.display = "none";
     }, 1400);
   };
+  /* cadangan: tetap buka undangan walau event video di HP tidak terkirim atau videonya macet */
+  var jaga = function () {
+    var terakhir = -1,
+      sejak = Date.now();
+    var iv = setInterval(function () {
+      if (selesai) return clearInterval(iv);
+      var t = vd.currentTime;
+      if (t !== terakhir) {
+        terakhir = t;
+        sejak = Date.now();
+      }
+      if (t >= 7.05 || vd.ended || Date.now() - sejak > 4000) buka();
+    }, 250);
+  };
   var putar = function () {
-    if (mulai) return;
+    if (mulai) return buka(); /* sentuh lagi = lewati video */
     mulai = true;
     tandaiBuka();
     pt.classList.add("main");
-    vd.currentTime = 1.6; /* lewati jeda pintu tertutup, disiapkan dari awal biar tidak telat */
-    /* musik langsung bunyi saat dipencet, bareng elemen yang keluar */
+    /* musik dan video diputar langsung di dalam sentuhan supaya tidak diblokir HP.
+       Video mulai dari 0.5: pintu masih tertutup selama elemen keluar, baru terbuka */
     var s = lagu.play();
     if (s) s.catch(function () {});
-    /* video menyusul setelah elemen hilang */
-    setTimeout(function () {
-      var p = vd.play();
-      if (p) p.catch(buka);
-    }, JEDA_VIDEO);
+    vd.currentTime = 0.5;
+    var p = vd.play();
+    if (p) p.catch(buka);
+    jaga();
   };
   pt.addEventListener("click", putar);
   pt.addEventListener("keydown", function (e) {
