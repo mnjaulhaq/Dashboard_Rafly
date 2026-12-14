@@ -79,7 +79,8 @@
           }
         </style></noscript
       >
-      <div id="muat" aria-live="polite" style="position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;background:#651a30;color:#f8d58c;font:italic 18px 'EB Garamond',serif;transition:opacity .5s">Menyiapkan undangan&hellip;</div>
+      <div id="muat" aria-live="polite" style="position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;background:#651a30;color:#f8d58c;font:italic 18px 'EB Garamond',serif;flex-direction:column;gap:18px;transition:opacity .5s"><span>Menyiapkan undangan&hellip;</span><i class="bar" aria-hidden="true"><b><svg viewBox="0 0 46 32"><rect x="1.5" y="1.5" width="43" height="29" rx="11" fill="#fff" stroke="#651a30" stroke-width="2"/><path d="M14.5 18q3-5 6 0M25.5 18q3-5 6 0" fill="none" stroke="#651a30" stroke-width="2.4" stroke-linecap="round"/></svg></b></i></div>
+      <style>#muat .bar{display:block;width:min(60vw,240px);height:6px;margin-top:14px;border-radius:6px;background:rgba(248,213,140,.22)}#muat .bar b{display:block;position:relative;width:0;height:100%;border-radius:6px;background:#f8d58c;animation:isi 5s cubic-bezier(.1,.7,.3,1) forwards}#muat .bar svg{position:absolute;right:-15px;top:-7px;width:30px;height:21px;animation:loncat .5s ease-in-out infinite alternate}@keyframes isi{to{width:92%}}@keyframes loncat{to{transform:translateY(-5px) rotate(6deg)}}</style>
       <noscript><style>#muat{display:none!important}</style></noscript>
       <script>
         /* layar tunggu: hilang setelah gambar & video siap, paling lama 6 detik */
@@ -90,9 +91,20 @@
           var tutup = function () {
             if (beres) return;
             beres = true;
-            el.style.opacity = 0;
-            el.style.pointerEvents = "none";
-            setTimeout(function () { el.remove(); }, 600);
+            /* bar minimal tampil 1 detik, lalu penuh, baru layar memudar */
+            setTimeout(function () {
+              var b = el.querySelector(".bar b");
+              b.style.width = getComputedStyle(b).width;
+              b.style.animation = "none";
+              void b.offsetWidth;
+              b.style.transition = "width .35s";
+              b.style.width = "100%";
+              setTimeout(function () {
+                el.style.opacity = 0;
+                el.style.pointerEvents = "none";
+                setTimeout(function () { el.remove(); }, 600);
+              }, 400);
+            }, Math.max(0, 1000 - (window.performance ? performance.now() : 1000)));
           };
           var satu = function () { if (--sisa <= 0) tutup(); };
           var img = new Image();
