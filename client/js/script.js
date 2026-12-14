@@ -152,15 +152,20 @@
   var buka = function () {
     if (selesai) return;
     selesai = true;
-    tandaiBuka();
     document.body.classList.remove("locked");
     document.body.classList.add("opened");
     window.scrollTo(0, 0);
     pt.classList.add("putih");
+    /* buang pintu + video dari halaman, supaya frame terakhir tidak nyangkut di iPhone */
     setTimeout(function () {
-      pt.hidden = true;
-      pt.style.display = "none";
+      vd.pause();
+      vd.removeAttribute("src");
+      vd.load();
+      if (pt.parentNode) pt.parentNode.removeChild(pt);
     }, 1400);
+    try {
+      tandaiBuka();
+    } catch (e) {}
   };
   /* cadangan: tetap buka undangan walau event video di HP tidak terkirim atau videonya macet */
   var jaga = function () {
@@ -179,17 +184,37 @@
   var putar = function () {
     if (mulai) return buka(); /* sentuh lagi = lewati video */
     mulai = true;
-    tandaiBuka();
+    try {
+      tandaiBuka();
+    } catch (e) {}
     pt.classList.add("main");
     /* musik dan video diputar langsung di dalam sentuhan supaya tidak diblokir HP.
-       Video mulai dari 0.5: pintu masih tertutup selama elemen keluar, baru terbuka */
+       Video mulai dari awal: pintu masih tertutup selama elemen keluar, baru terbuka */
     var s = lagu.play();
     if (s) s.catch(function () {});
-    vd.currentTime = 0.5;
+    /* tanpa lompat waktu: lompat bikin layar sempat kosong di HP */
     var p = vd.play();
     if (p) p.catch(buka);
     jaga();
+    setTimeout(buka, 11000); /* batas paling lama */
   };
+  /* buka link dengan &debug=1 untuk melihat status di layar */
+  if (/[?&]debug=1/.test(location.search)) {
+    var dbg = document.createElement("pre"),
+      galat = "";
+    dbg.style.cssText =
+      "position:fixed;left:0;top:0;z-index:99999;margin:0;padding:6px;background:#000;color:#0f0;font:11px monospace;pointer-events:none;white-space:pre-wrap";
+    document.body.appendChild(dbg);
+    window.addEventListener("error", function (e) {
+      galat = e.message;
+    });
+    setInterval(function () {
+      dbg.textContent =
+        "v4 t=" + vd.currentTime.toFixed(2) + " paused=" + vd.paused +
+        " selesai=" + selesai + " pintu=" + (pt.parentNode ? pt.className : "dibuang") +
+        " body=" + document.body.className + " " + galat;
+    }, 250);
+  }
   pt.addEventListener("click", putar);
   pt.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {

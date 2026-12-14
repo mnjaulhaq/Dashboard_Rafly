@@ -28,7 +28,7 @@
     </script>
     <link rel="stylesheet" href="css/style.css" />
     <style>
-      #pintu{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:1000;background:#651a30;cursor:pointer;overflow:hidden;display:flex;align-items:center}
+      #pintu{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:1000;background:#651a30 url(assets/images/cover.jpg) 50% 65%/cover;cursor:pointer;overflow:hidden;display:flex;align-items:center}
       #pintu.silau{background:#fff;transition:background .5s}
       #pintu video{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block}
       #pintu.putih{background:#fff;opacity:0;transition:opacity 1.3s;pointer-events:none}
@@ -79,6 +79,34 @@
           }
         </style></noscript
       >
+      <div id="muat" aria-live="polite" style="position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;background:#651a30;color:#f8d58c;font:italic 18px 'EB Garamond',serif;transition:opacity .5s">Menyiapkan undangan&hellip;</div>
+      <noscript><style>#muat{display:none!important}</style></noscript>
+      <script>
+        /* layar tunggu: hilang setelah gambar & video siap, paling lama 6 detik */
+        (function () {
+          var el = document.getElementById("muat"),
+            sisa = 2,
+            beres = false;
+          var tutup = function () {
+            if (beres) return;
+            beres = true;
+            el.style.opacity = 0;
+            el.style.pointerEvents = "none";
+            setTimeout(function () { el.remove(); }, 600);
+          };
+          var satu = function () { if (--sisa <= 0) tutup(); };
+          var img = new Image();
+          img.onload = img.onerror = satu;
+          img.src = "assets/images/cover.jpg";
+          document.addEventListener("DOMContentLoaded", function () {
+            var v = document.querySelector("#pintu video");
+            if (v.readyState >= 3) return satu();
+            v.addEventListener("canplay", satu, { once: true });
+            v.addEventListener("error", satu, { once: true });
+          });
+          setTimeout(tutup, 6000);
+        })();
+      </script>
       <div id="pintu" role="button" tabindex="0" aria-label="Sentuh pintu untuk membuka undangan">
         <video src="assets/images/buka_pintu.mp4" poster="assets/images/cover.jpg" playsinline muted preload="auto"></video>
         <div class="hias">
@@ -654,6 +682,6 @@
       &#9834;
     </button>
 
-    <script src="js/script.js?v=3"></script>
+    <script src="js/script.js?v=4"></script>
   </body>
 </html>
