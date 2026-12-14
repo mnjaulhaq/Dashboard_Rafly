@@ -33,11 +33,39 @@
       #pintu video{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block}
       #pintu.putih{background:#fff;opacity:0;transition:opacity 1.3s;pointer-events:none}
       #pintu.putih video{visibility:hidden}
-      #pintu .tamu{position:absolute;left:50%;translate:-50% 0;width:min(78%,320px);box-sizing:border-box;bottom:max(7%,28px);padding:14px 18px 16px;text-align:center;color:#f7e9d0;background:rgba(74,14,32,.88);border:1px solid #e3c27a;border-radius:18px;box-shadow:0 0 0 4px rgba(74,14,32,.55),0 10px 30px #0009;transition:opacity .8s,transform .8s;pointer-events:none}
-      .tamu small{display:block;font-size:13px;letter-spacing:.08em;margin-bottom:6px}
-      .tamu b{font-size:22px;color:#f1d58e;overflow-wrap:anywhere}
-      #pintu.main .tamu{opacity:0;transform:translateY(24px)}
+      #pintu{container-type:size}
+      @media (min-aspect-ratio:9/16){#pintu{width:calc(100vh * 9 / 16);width:calc(100dvh * 9 / 16);max-width:none;box-shadow:0 0 0 100vmax #3a0a16}}
+      #pintu .hias{position:absolute;inset:0;pointer-events:none;color:#f8d58c;text-align:center}
+      .hias::before{content:"";position:absolute;inset:0;background:linear-gradient(#4f0a18d6 0,#4f0a18a3 16%,#4f0a1800 28%,#4f0a1800 60%,#4f0a18e6 78%,#4f0a18 100%);transition:opacity .8s}
+      .hias .atas,.hias .bawah{position:absolute;left:0;right:0;}
+      .hias .atas{top:0;animation:turun 1.3s cubic-bezier(.2,.8,.2,1) .2s both}
+      .hias .bawah{bottom:0;animation:naik 1.3s cubic-bezier(.2,.8,.2,1) .2s both}
+      @keyframes turun{from{translate:0 -100%;opacity:0}}
+      @keyframes naik{from{translate:0 100%;opacity:0}}
+      #pintu.main .hias::before{opacity:0}
+      #pintu.main .atas{animation:ke-atas 1.1s cubic-bezier(.45,0,.7,.4) both}
+      #pintu.main .bawah{animation:ke-bawah 1.1s cubic-bezier(.45,0,.7,.4) both}
+      @keyframes ke-atas{from{translate:0 0;opacity:1}60%{opacity:.85}to{translate:0 -110%;opacity:0}}
+      @keyframes ke-bawah{from{translate:0 0;opacity:1}60%{opacity:.85}to{translate:0 110%;opacity:0}}
+      .hias img{display:block;width:100%;height:auto}
+      .hias .sudut{position:absolute;top:0;width:min(22cqw,12.4cqh)}
+      .hias .tl{left:0}.hias .tr{right:0}
+      .hias p{margin:0;white-space:nowrap;text-shadow:0 1px 2px #1c0106,0 0 6px #1c0106,0 0 12px #1c0106}
+      .hias header{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:1.6cqh}
+      .hias .garis{width:min(66cqw,38cqh)}
+      .hias .of,.hias .tgl{font-family:"EB Garamond","Cormorant Garamond",serif;font-weight:500;line-height:1.3}
+      .hias .of{font-size:min(4.1cqw,2.3cqh);letter-spacing:.22em;text-indent:.22em;margin-top:.5cqh}
+      .hias .tgl{font-size:min(4.2cqw,2.35cqh);letter-spacing:.07em;margin-bottom:.4cqh}
+      .hias .nama{font:400 min(13cqw,7.3cqh)/1.12 "Great Vibes","Pinyon Script",cursive}
+      .hias footer{position:relative;display:flex;flex-direction:column;align-items:center;gap:.6cqh}
+      .hias .dasar{margin-top:calc(-1 * min(10cqw,5.6cqh));width:min(100cqw,58cqh)}
+      #pintu .tamu{position:relative;width:min(80cqw,46cqh);aspect-ratio:989/333;display:flex;flex-direction:column;justify-content:center;align-items:center;background:url(assets/images/orn-tamu.webp) center/100% 100% no-repeat;color:#f8e3b5;font-family:"EB Garamond","Cormorant Garamond",serif}
+      .tamu small{font-size:min(3.6cqw,2cqh);line-height:1.5;letter-spacing:.1em;font-variant:small-caps}
+      .tamu b{font-weight:600;font-size:min(5cqw,2.8cqh);line-height:1.2;max-width:72%;max-height:2.4em;overflow:hidden;overflow-wrap:anywhere}
+      .hias .salam{font:italic 500 min(3.4cqw,1.9cqh)/1.35 "EB Garamond","Cormorant Garamond",serif;white-space:normal;width:min(68cqw,40cqh)}
     </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" />
   </head>
   <body class="locked">
     <div class="wrap">
@@ -53,7 +81,26 @@
       >
       <div id="pintu" role="button" tabindex="0" aria-label="Sentuh pintu untuk membuka undangan">
         <video src="assets/images/buka_pintu.mp4" poster="assets/images/cover.jpg" playsinline muted preload="auto"></video>
-        <div class="tamu"><small>Kepada Yth:</small><b id="guestname">Bapak/Ibu/Saudara/i</b></div>
+        <div class="hias">
+          <div class="atas">
+            <img class="sudut tl" src="assets/images/orn-tl.webp" alt="" />
+            <img class="sudut tr" src="assets/images/orn-tr.webp" alt="" />
+            <header>
+              <img class="garis" src="assets/images/orn-garis_atas.webp" alt="" />
+              <p class="of">THE WEDDING OF</p>
+              <p class="nama"><span data-bind="pn">Rafly</span> &amp; <span data-bind="pw">Khofi</span></p>
+              <p class="tgl">SABTU, 26 DESEMBER 2026</p>
+              <img class="garis" src="assets/images/orn-garis_bawah.webp" alt="" />
+            </header>
+          </div>
+          <div class="bawah">
+            <footer>
+              <div class="tamu"><small>Kepada Yth.</small><b id="guestname">Bapak/Ibu/Saudara/i</b></div>
+              <p class="salam">Kami nantikan kehadiran dan doa restu Bapak/Ibu/Saudara/i dalam hari bahagia kami.</p>
+              <img class="dasar" src="assets/images/orn-bawah.webp" alt="" />
+            </footer>
+          </div>
+        </div>
       </div>
 
       <section class="cover" id="cover">

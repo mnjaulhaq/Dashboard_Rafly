@@ -149,6 +149,7 @@
     vd = pt.querySelector("video"),
     mulai = false,
     selesai = false;
+  var JEDA_VIDEO = 1100; /* video mulai sekian ms setelah dipencet (1100 = pas elemen sudah hilang) */
   var buka = function () {
     if (selesai) return;
     selesai = true;
@@ -167,11 +168,15 @@
     mulai = true;
     tandaiBuka();
     pt.classList.add("main");
+    vd.currentTime = 1.6; /* lewati jeda pintu tertutup, disiapkan dari awal biar tidak telat */
+    /* musik langsung bunyi saat dipencet, bareng elemen yang keluar */
     var s = lagu.play();
     if (s) s.catch(function () {});
-    vd.currentTime = 1.6; /* lewati jeda pintu tertutup */
-    var p = vd.play();
-    if (p) p.catch(buka);
+    /* video menyusul setelah elemen hilang */
+    setTimeout(function () {
+      var p = vd.play();
+      if (p) p.catch(buka);
+    }, JEDA_VIDEO);
   };
   pt.addEventListener("click", putar);
   pt.addEventListener("keydown", function (e) {
@@ -181,8 +186,8 @@
     }
   });
   vd.addEventListener("timeupdate", function () {
-    if (vd.currentTime >= 6) pt.classList.add("silau");
-    if (vd.currentTime >= 7.8) buka();
+    if (vd.currentTime >= 5.25) pt.classList.add("silau");
+    if (vd.currentTime >= 7.05) buka();
   });
   vd.addEventListener("ended", buka);
   vd.addEventListener("error", buka);
